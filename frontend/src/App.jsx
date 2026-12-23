@@ -35,6 +35,14 @@ function App() {
   function handleAddTask(newTask) {
   setAssignments([...assignments, newTask]);
   }
+
+  function handleDeleteTask(taskId) {
+    setAssignments(
+      assignments.filter((assignment) => assignment.id !== taskId)
+    );
+  }
+
+
   return (
     <div className="dashboard">
 
@@ -82,19 +90,20 @@ function App() {
 
         
         
-      <section className="upcoming-tasks">
-        <h2>Upcoming Assignments</h2>
+        <section className="upcoming-tasks">
+          <h2>Upcoming Assignments</h2>
 
-        {assignments.map((assignment) => (
-          <TaskCard
-            key={assignment.id}
-            title={assignment.title}
-            subject={assignment.subject}
-            dueDate={assignment.dueDate}
-          />
-        ))}
+          {assignments.map((assignment) => (
+            <TaskCard
+              key={assignment.id}
+              title={assignment.title}
+              subject={assignment.subject}
+              dueDate={assignment.dueDate}
+              onDelete={() => handleDeleteTask(assignment.id)}
+            />
+          ))}
 
-      </section>
+        </section>
 
 
       </main>
