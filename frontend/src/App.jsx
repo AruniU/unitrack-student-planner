@@ -11,27 +11,58 @@ import { useState } from 'react';
 import AddTaskForm from './components/AddTaskForm';
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All');
   const [count, setCount] = useState(0);
+  
   const [assignments, setAssignments] = useState([
   {
     id: 1,
     title: "Database Assignment",
     subject: "Database Management",
-    dueDate: "28 December 2026"
+    dueDate: "28 December 2026",
+    status: "Pending"
   },
   {
     id: 2,
     title: "Networking Project",
     subject: "Computer Networks",
-    dueDate: "30 December 2026"
+    dueDate: "30 December 2026",
+    status: "In Progress"
   },
   {
     id: 3,
     title: "Programming Assignment",
     subject: "Programming",
-    dueDate: "2 January 2027"
+    dueDate: "2 January 2027",
+    status: "Completed"
   }
   ]);
+
+  const totalTasks = assignments.length;
+
+  const pendingTasks = assignments.filter(
+    (assignment) => assignment.status === "Pending"
+  ).length;
+
+  const completedTasks = assignments.filter(
+    (assignment) => assignment.status === "Completed"
+  ).length;
+
+  const filteredAssignments = assignments.filter((assignment) => {
+  const matchesSearch =
+    assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    assignment.subject.toLowerCase().includes(searchTerm.toLowerCase());
+
+  const matchesStatus =
+    statusFilter === 'All' || assignment.status === statusFilter;
+
+  return matchesSearch && matchesStatus;
+  });
+  console.log("Total:", totalTasks);
+  console.log("Pending:", pendingTasks);
+  console.log("Completed:", completedTasks);
+
   function handleAddTask(newTask) {
   setAssignments([...assignments, newTask]);
   }
@@ -42,7 +73,15 @@ function App() {
     );
   }
 
-
+  function handleStatusChange(taskId, newStatus) {
+    setAssignments(
+      assignments.map((assignment) =>
+        assignment.id === taskId
+          ? { ...assignment, status: newStatus }
+          : assignment
+      )
+    );
+  }
   return (
     <div className="dashboard">
 
@@ -68,22 +107,22 @@ function App() {
         <section className="summary-cards">
 
           <SummaryCard
-            title="Total Tasks"
-            count={12}
-            icon={<ListTodo size={25} />}
-          />
+          title="Total Tasks"
+          count={totalTasks}
+          icon={<ListTodo />}
+        />
 
-          <SummaryCard
-            title="Pending Tasks"
-            count={5}
-            icon={<Clock size={25} />}
-          />
+        <SummaryCard
+          title="Pending"
+          count={pendingTasks}
+          icon={<Clock />}
+        />
 
-          <SummaryCard
-            title="Completed Tasks"
-            count={7}
-            icon={<CheckCircle size={25} />}
-          />
+        <SummaryCard
+          title="Completed"
+          count={completedTasks}
+          icon={<CheckCircle />}
+        />
 
         </section>
 
@@ -93,13 +132,33 @@ function App() {
         <section className="upcoming-tasks">
           <h2>Upcoming Assignments</h2>
 
-          {assignments.map((assignment) => (
+          <input
+            type="text"
+            placeholder="Search assignments..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+
+          <select
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+          
+          {filteredAssignments.map((assignment) => (
             <TaskCard
               key={assignment.id}
               title={assignment.title}
               subject={assignment.subject}
               dueDate={assignment.dueDate}
+              status={assignment.status}
               onDelete={() => handleDeleteTask(assignment.id)}
+              onStatusChange={(newStatus) => 
+                handleStatusChange(assignment.id, newStatus)}
             />
           ))}
 
