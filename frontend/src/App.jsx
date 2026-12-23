@@ -1,43 +1,44 @@
 import './App.css';
+import Sidebar from './components/Sidebar';
 import {
-  LayoutDashboard,
-  ClipboardList,
-  BookOpen,
-  Settings,
   CheckCircle,
   Clock,
   ListTodo
 } from 'lucide-react';
+import SummaryCard from './components/SummaryCard';
+import TaskCard from './components/TaskCard';
+import { useState } from 'react';
+import AddTaskForm from './components/AddTaskForm';
 
 function App() {
+  const [count, setCount] = useState(0);
+  const [assignments, setAssignments] = useState([
+  {
+    id: 1,
+    title: "Database Assignment",
+    subject: "Database Management",
+    dueDate: "28 December 2026"
+  },
+  {
+    id: 2,
+    title: "Networking Project",
+    subject: "Computer Networks",
+    dueDate: "30 December 2026"
+  },
+  {
+    id: 3,
+    title: "Programming Assignment",
+    subject: "Programming",
+    dueDate: "2 January 2027"
+  }
+  ]);
+  function handleAddTask(newTask) {
+  setAssignments([...assignments, newTask]);
+  }
   return (
     <div className="dashboard">
 
-      <aside className="sidebar">
-        <h2>UniTrack</h2>
-
-        <nav>
-          <a href="#" className="active">
-            <LayoutDashboard size={20} />
-            <span>Dashboard</span>
-          </a>
-
-          <a href="#">
-            <ClipboardList size={20} />
-            <span>My Tasks</span>
-          </a>
-
-          <a href="#">
-            <BookOpen size={20} />
-            <span>Subjects</span>
-          </a>
-
-          <a href="#">
-            <Settings size={20} />
-            <span>Settings</span>
-          </a>
-        </nav>
-      </aside>
+      <Sidebar />
 
       <main className="main-content">
 
@@ -45,45 +46,56 @@ function App() {
           <h1>Welcome to UniTrack!</h1>
           <p>Your University Life, Organized.</p>
         </header>
+        <AddTaskForm onAddTask={handleAddTask} />
+        <section className="card">
+        <h3>Counter Test</h3>
 
+        <p>{count}</p>
+
+        <button onClick={() => setCount(count + 1)}>
+          Increase
+        </button>
+        </section>
+              
         <section className="summary-cards">
 
-          <div className="card">
-            <ListTodo size={25} />
-            <h3>Total Tasks</h3>
-            <p>12</p>
-          </div>
+          <SummaryCard
+            title="Total Tasks"
+            count={12}
+            icon={<ListTodo size={25} />}
+          />
 
-          <div className="card">
-            <Clock size={25} />
-            <h3>Pending Tasks</h3>
-            <p>5</p>
-          </div>
+          <SummaryCard
+            title="Pending Tasks"
+            count={5}
+            icon={<Clock size={25} />}
+          />
 
-          <div className="card">
-            <CheckCircle size={25} />
-            <h3>Completed Tasks</h3>
-            <p>7</p>
-          </div>
-
-        </section>
-
-        <section className="upcoming-tasks">
-          <h2>Upcoming Assignments</h2>
-
-          <div className="task">
-            <h3>Database Assignment</h3>
-            <p>Subject: Database Management</p>
-            <p>Due: 28 December 2026</p>
-          </div>
-
-          <div className="task">
-            <h3>Networking Project</h3>
-            <p>Subject: Computer Networks</p>
-            <p>Due: 30 December 2026</p>
-          </div>
+          <SummaryCard
+            title="Completed Tasks"
+            count={7}
+            icon={<CheckCircle size={25} />}
+          />
 
         </section>
+
+
+        
+        
+      <section className="upcoming-tasks">
+        <h2>Upcoming Assignments</h2>
+
+        {assignments.map((assignment) => (
+          <TaskCard
+            key={assignment.id}
+            title={assignment.title}
+            subject={assignment.subject}
+            dueDate={assignment.dueDate}
+          />
+        ))}
+
+      </section>
+
 
       </main>
 
