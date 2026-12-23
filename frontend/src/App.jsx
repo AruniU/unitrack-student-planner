@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import SummaryCard from './components/SummaryCard';
 import TaskCard from './components/TaskCard';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import AddTaskForm from './components/AddTaskForm';
 import MyTasks from './pages/MyTasks';
 import Settings from './pages/Settings';
@@ -19,30 +20,17 @@ function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [statusFilter, setStatusFilter] = useState('All');
   
-  const [assignments, setAssignments] = useState([
-  {
-    id: 1,
-    title: "Database Assignment",
-    subject: "Database Management",
-    dueDate: "28 December 2026",
-    status: "Pending"
-  },
-  {
-    id: 2,
-    title: "Networking Project",
-    subject: "Computer Networks",
-    dueDate: "30 December 2026",
-    status: "In Progress"
-  },
-  {
-    id: 3,
-    title: "Programming Assignment",
-    subject: "Programming",
-    dueDate: "2 January 2027",
-    status: "Completed"
-  }
-  ]);
+  const [assignments, setAssignments] = useState([]);
 
+  useEffect(() => {
+    axios.get('http://localhost:5000/api/assignments')
+        .then((response) => {
+            setAssignments(response.data);
+        })
+        .catch((error) => {
+            console.error('Error fetching assignments:', error);
+        });
+    }, []);
   const totalTasks = assignments.length;
 
   const pendingTasks = assignments.filter(
@@ -64,24 +52,61 @@ function App() {
   return matchesSearch && matchesStatus;
   });
 
-  function handleAddTask(newTask) {
-  setAssignments([...assignments, newTask]);
+  async function handleAddTask(newTask) {
+    try {
+        const response = await axios.post(
+            'http://localhost:5000/api/assignments',
+            {
+                title: newTask.title,
+                subject: newTask.subject,
+                dueDate: newTask.dueDate,
+                status: 'Pending'
+            }
+        );
+
+        setAssignments([...assignments, response.data]);
+
+    } catch (error) {
+        console.error('Error adding assignment:', error);
+        alert('Failed to add assignment. Please try again.');
+    }
   }
 
-  function handleDeleteTask(taskId) {
-    setAssignments(
-      assignments.filter((assignment) => assignment.id !== taskId)
-    );
+  async function handleDeleteTask(taskId) {
+    try {
+      await axios.delete(
+        `http://localhost:5000/api/assignments/${taskId}`
+      );
+
+      setAssignments(
+        assignments.filter((assignment) => assignment._id !== taskId)
+      );
+
+    } catch (error) {
+      console.error('Error deleting assignment:', error);
+      alert('Failed to delete assignment. Please try again.');
+    }
   }
 
-  function handleStatusChange(taskId, newStatus) {
-    setAssignments(
-      assignments.map((assignment) =>
-        assignment.id === taskId
-          ? { ...assignment, status: newStatus }
-          : assignment
-      )
-    );
+  async function handleStatusChange(taskId, newStatus) {
+    try {
+      const response = await axios.put(
+        `http://localhost:5000/api/assignments/${taskId}`,
+        { status: newStatus }
+      );
+
+      setAssignments(
+        assignments.map((assignment) =>
+          assignment._id === taskId
+            ? response.data
+            : assignment
+        )
+      );
+
+    } catch (error) {
+      console.error('Error updating assignment status:', error);
+      alert('Failed to update assignment status. Please try again.');
+    }
   }
   return (
     <div className={`dashboard ${darkMode ? 'dark-mode' : ''}`}>
@@ -148,14 +173,14 @@ function App() {
 
           {filteredAssignments.map((assignment) => (
             <TaskCard
-              key={assignment.id}
+              key={assignment._id}
               title={assignment.title}
               subject={assignment.subject}
               dueDate={assignment.dueDate}
               status={assignment.status}
-              onDelete={() => handleDeleteTask(assignment.id)}
+              onDelete={() => handleDeleteTask(assignment._id)}
               onStatusChange={(newStatus) => 
-                handleStatusChange(assignment.id, newStatus)}
+                handleStatusChange(assignment._id, newStatus)}
             />
           ))}
 
