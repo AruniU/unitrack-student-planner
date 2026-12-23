@@ -1,4 +1,13 @@
 import './App.css';
+import {
+  LayoutDashboard,
+  ClipboardList,
+  BookOpen,
+  Settings,
+  CheckCircle,
+  Clock,
+  ListTodo
+} from 'lucide-react';
 
 function App() {
   return (
@@ -8,10 +17,25 @@ function App() {
         <h2>UniTrack</h2>
 
         <nav>
-          <a href="#">Dashboard</a>
-          <a href="#">My Tasks</a>
-          <a href="#">Subjects</a>
-          <a href="#">Settings</a>
+          <a href="#" className="active">
+            <LayoutDashboard size={20} />
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#">
+            <ClipboardList size={20} />
+            <span>My Tasks</span>
+          </a>
+
+          <a href="#">
+            <BookOpen size={20} />
+            <span>Subjects</span>
+          </a>
+
+          <a href="#">
+            <Settings size={20} />
+            <span>Settings</span>
+          </a>
         </nav>
       </aside>
 
@@ -25,16 +49,19 @@ function App() {
         <section className="summary-cards">
 
           <div className="card">
+            <ListTodo size={25} />
             <h3>Total Tasks</h3>
             <p>12</p>
           </div>
 
           <div className="card">
+            <Clock size={25} />
             <h3>Pending Tasks</h3>
             <p>5</p>
           </div>
 
           <div className="card">
+            <CheckCircle size={25} />
             <h3>Completed Tasks</h3>
             <p>7</p>
           </div>

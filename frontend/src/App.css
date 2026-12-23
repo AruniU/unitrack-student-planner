@@ -74,3 +74,31 @@
   border-radius: 10px;
   margin-bottom: 15px;
 }
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+.card svg {
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
