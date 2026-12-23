@@ -9,11 +9,15 @@ import SummaryCard from './components/SummaryCard';
 import TaskCard from './components/TaskCard';
 import { useState } from 'react';
 import AddTaskForm from './components/AddTaskForm';
+import MyTasks from './pages/MyTasks';
+import Settings from './pages/Settings';
+import Subjects from './pages/Subjects';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [activePage, setActivePage] = useState('dashboard');
+  const [darkMode, setDarkMode] = useState(false);
   const [statusFilter, setStatusFilter] = useState('All');
-  const [count, setCount] = useState(0);
   
   const [assignments, setAssignments] = useState([
   {
@@ -59,9 +63,6 @@ function App() {
 
   return matchesSearch && matchesStatus;
   });
-  console.log("Total:", totalTasks);
-  console.log("Pending:", pendingTasks);
-  console.log("Completed:", completedTasks);
 
   function handleAddTask(newTask) {
   setAssignments([...assignments, newTask]);
@@ -83,26 +84,22 @@ function App() {
     );
   }
   return (
-    <div className="dashboard">
+    <div className={`dashboard ${darkMode ? 'dark-mode' : ''}`}>
 
-      <Sidebar />
+      <Sidebar
+        activePage={activePage}
+        onNavigate={setActivePage}
+      />
 
       <main className="main-content">
+        {activePage === 'dashboard' && (
+          <>
 
         <header className="welcome">
           <h1>Welcome to UniTrack!</h1>
           <p>Your University Life, Organized.</p>
         </header>
         <AddTaskForm onAddTask={handleAddTask} />
-        <section className="card">
-        <h3>Counter Test</h3>
-
-        <p>{count}</p>
-
-        <button onClick={() => setCount(count + 1)}>
-          Increase
-        </button>
-        </section>
               
         <section className="summary-cards">
 
@@ -148,7 +145,7 @@ function App() {
             <option value="In Progress">In Progress</option>
             <option value="Completed">Completed</option>
           </select>
-          
+
           {filteredAssignments.map((assignment) => (
             <TaskCard
               key={assignment.id}
@@ -163,8 +160,25 @@ function App() {
           ))}
 
         </section>
+          </>
+        )}
+        {activePage === 'tasks' && (
+          <MyTasks
+            assignments={assignments}
+            onDelete={handleDeleteTask}
+            onStatusChange={handleStatusChange}
+          />
+        )}
+        {activePage === 'subjects' && (
+          <Subjects assignments={assignments} />
+        )}
 
-
+        {activePage === 'settings' && (
+          <Settings
+            darkMode={darkMode}
+            onToggleDarkMode={() => setDarkMode(!darkMode)}
+          />
+        )}
       </main>
 
     </div>
