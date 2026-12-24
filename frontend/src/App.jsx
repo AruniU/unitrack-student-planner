@@ -14,6 +14,7 @@ import MyTasks from './pages/MyTasks';
 import Settings from './pages/Settings';
 import Subjects from './pages/Subjects';
 import Notifications from './components/Notifications';
+import EditTaskForm from './components/EditTaskForm';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -26,6 +27,10 @@ function App() {
     return localStorage.getItem('notificationsEnabled') !== 'false';
   });
   const [assignments, setAssignments] = useState([]);
+  const [editingAssignment, setEditingAssignment] = useState(null);
+  useEffect(() => {
+    console.log('Editing assignment:', editingAssignment);
+    }, [editingAssignment]);
 
   useEffect(() => {
     axios.get('http://localhost:5000/api/assignments')
@@ -121,6 +126,26 @@ function App() {
       alert('Failed to update assignment status. Please try again.');
     }
   }
+  async function handleUpdateTask(taskId, updatedTask) {
+  try {
+    const response = await axios.put(
+      `http://localhost:5000/api/assignments/${taskId}`,
+      updatedTask
+    );
+
+    setAssignments(
+      assignments.map((assignment) =>
+        assignment._id === taskId ? response.data : assignment
+      )
+    );
+
+    setEditingAssignment(null);
+
+  } catch (error) {
+    console.error('Error updating assignment:', error);
+    alert('Failed to update assignment. Please try again.');
+  }
+}
   return (
     <div className={`dashboard ${darkMode ? 'dark-mode' : ''}`}>
 
@@ -137,7 +162,9 @@ function App() {
           <h1>Welcome to UniTrack!</h1>
           <p>Your University Life, Organized.</p>
         </header>
-        <AddTaskForm onAddTask={handleAddTask} />
+        {!editingAssignment && (
+          <AddTaskForm onAddTask={handleAddTask} />
+        )}
         {notificationsEnabled && (
           <Notifications assignments={assignments} />
         )}
@@ -197,17 +224,26 @@ function App() {
               onDelete={() => handleDeleteTask(assignment._id)}
               onStatusChange={(newStatus) => 
                 handleStatusChange(assignment._id, newStatus)}
+              onEdit={() => setEditingAssignment(assignment)}
             />
           ))}
 
         </section>
           </>
         )}
+        {editingAssignment && (
+          <EditTaskForm
+            assignment={editingAssignment}
+            onUpdateTask={handleUpdateTask}
+            onCancel={() => setEditingAssignment(null)}
+          />
+        )}
         {activePage === 'tasks' && (
           <MyTasks
             assignments={assignments}
             onDelete={handleDeleteTask}
             onStatusChange={handleStatusChange}
+            onEdit={(assignment) => setEditingAssignment(assignment)}
           />
         )}
         {activePage === 'subjects' && (

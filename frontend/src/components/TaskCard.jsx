@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Trash2, Pencil } from 'lucide-react';
 function formatDate(date) {
   if (!date) return 'No date';
 
@@ -21,7 +21,8 @@ function TaskCard({
   dueDate,
   status,
   onDelete,
-  onStatusChange
+  onStatusChange,
+  onEdit
 }) {
   return (
     <div className="task">
@@ -42,9 +43,15 @@ function TaskCard({
         </select>
       </div>
 
-      <button type="button" onClick={onDelete}>
-        <Trash2 size={18} />
-      </button>
+      <div className="task-actions">
+        <button type="button" onClick={onEdit}>
+          <Pencil size={18} />
+        </button>
+
+        <button type="button" onClick={onDelete}>
+          <Trash2 size={18} />
+        </button>
+      </div>
     </div>
   );
 }
