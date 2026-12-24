@@ -1,4 +1,3 @@
-
 import { Bell, AlertTriangle, Clock } from 'lucide-react';
 
 function Notifications({ assignments }) {
@@ -32,7 +31,12 @@ function Notifications({ assignments }) {
         <p>No upcoming reminders. You're all caught up!</p>
       ) : (
         notifications.map((assignment) => (
-          <div className="notification-item" key={assignment._id}>
+          <div
+            className={`notification-item ${
+                assignment.daysRemaining < 0 ? 'overdue' : 'upcoming'
+            }`}
+            key={assignment._id}
+            >
             {assignment.daysRemaining < 0 ? (
               <AlertTriangle size={20} />
             ) : (
