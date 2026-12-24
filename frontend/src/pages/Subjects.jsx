@@ -29,7 +29,7 @@ function Subjects({ assignments }) {
             <p>Add an assignment to see its subject here.</p>
           </div>
         ) : (
-          subjects.map((subject, index) => {
+          subjects.map((subject) => {
             const subjectAssignments = assignments.filter(
               (assignment) => assignment.subject === subject
             );
