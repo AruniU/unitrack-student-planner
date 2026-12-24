@@ -1,4 +1,4 @@
-import { Trash2, Pencil } from 'lucide-react';
+import { Trash2, Pencil, Eye } from 'lucide-react';
 function formatDate(date) {
   if (!date) return 'No date';
 
@@ -22,7 +22,8 @@ function TaskCard({
   status,
   onDelete,
   onStatusChange,
-  onEdit
+  onEdit,
+  onView
 }) {
   return (
     <div className="task">
@@ -44,6 +45,10 @@ function TaskCard({
       </div>
 
       <div className="task-actions">
+        <button type="button" onClick={onView}>
+          <Eye size={18} />
+        </button>
+
         <button type="button" onClick={onEdit}>
           <Pencil size={18} />
         </button>

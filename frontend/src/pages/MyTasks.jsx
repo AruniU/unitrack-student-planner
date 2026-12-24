@@ -8,7 +8,13 @@ import {
 import { useState } from 'react';
 import SummaryCard from '../components/SummaryCard';
 import TaskCard from '../components/TaskCard';
-function MyTasks({ assignments, onDelete, onStatusChange, onEdit }) {
+function MyTasks({
+  assignments,
+  onDelete,
+  onStatusChange,
+  onEdit,
+  onView
+}) {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
 
@@ -115,6 +121,7 @@ function MyTasks({ assignments, onDelete, onStatusChange, onEdit }) {
                 onStatusChange(assignment._id, newStatus)
               }
               onEdit={() => onEdit(assignment)}
+              onView={() => onView(assignment)}
             />
           ))
         )}

@@ -15,6 +15,7 @@ import Settings from './pages/Settings';
 import Subjects from './pages/Subjects';
 import Notifications from './components/Notifications';
 import EditTaskForm from './components/EditTaskForm';
+import TaskDetails from './components/TaskDetails';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,6 +29,8 @@ function App() {
   });
   const [assignments, setAssignments] = useState([]);
   const [editingAssignment, setEditingAssignment] = useState(null);
+  const [viewingAssignment, setViewingAssignment] = useState(null);
+
   useEffect(() => {
     console.log('Editing assignment:', editingAssignment);
     }, [editingAssignment]);
@@ -225,6 +228,7 @@ function App() {
               onStatusChange={(newStatus) => 
                 handleStatusChange(assignment._id, newStatus)}
               onEdit={() => setEditingAssignment(assignment)}
+              onView={() => setViewingAssignment(assignment)}
             />
           ))}
 
@@ -244,6 +248,7 @@ function App() {
             onDelete={handleDeleteTask}
             onStatusChange={handleStatusChange}
             onEdit={(assignment) => setEditingAssignment(assignment)}
+            onView={(assignment) => setViewingAssignment(assignment)}
           />
         )}
         {activePage === 'subjects' && (
@@ -256,6 +261,17 @@ function App() {
             onToggleDarkMode={() => setDarkMode(!darkMode)}
             notificationsEnabled={notificationsEnabled}
             onToggleNotifications={() => setNotificationsEnabled(!notificationsEnabled)}
+          />
+        )}
+
+        {viewingAssignment && (
+          <TaskDetails
+            assignment={viewingAssignment}
+            onClose={() => setViewingAssignment(null)}
+            onEdit={() => {
+              setEditingAssignment(viewingAssignment);
+              setViewingAssignment(null);
+            }}
           />
         )}
       </main>
