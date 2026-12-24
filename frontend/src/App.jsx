@@ -3,7 +3,8 @@ import Sidebar from './components/Sidebar';
 import {
   CheckCircle,
   Clock,
-  ListTodo
+  ListTodo,
+  Menu
 } from 'lucide-react';
 import SummaryCard from './components/SummaryCard';
 import TaskCard from './components/TaskCard';
@@ -20,6 +21,7 @@ import TaskDetails from './components/TaskDetails';
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activePage, setActivePage] = useState('dashboard');
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem('darkMode') === 'true';
   });
@@ -155,9 +157,23 @@ function App() {
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
       />
-
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
       <main className="main-content">
+        <button
+          className="mobile-menu-button"
+          onClick={() => setSidebarOpen(true)}
+          aria-label="Open navigation menu"
+        >
+          <Menu size={26} />
+        </button>
         {activePage === 'dashboard' && (
           <>
 

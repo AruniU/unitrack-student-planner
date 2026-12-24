@@ -5,10 +5,17 @@ import {
   Settings
 } from 'lucide-react';
 
-function Sidebar({ activePage, onNavigate }) {
+function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
+  function handleNavigation(page) {
+    onNavigate(page);
+    onClose();
+  }
+
   return (
-    <aside className="sidebar">
-      <h2>UniTrack</h2>
+    <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <div className="sidebar-header">
+        <h2>UniTrack</h2>
+      </div>
 
       <nav>
         <a
@@ -16,7 +23,7 @@ function Sidebar({ activePage, onNavigate }) {
           className={activePage === 'dashboard' ? 'active' : ''}
           onClick={(event) => {
             event.preventDefault();
-            onNavigate('dashboard');
+            handleNavigation('dashboard');
           }}
         >
           <LayoutDashboard size={20} />
@@ -28,7 +35,7 @@ function Sidebar({ activePage, onNavigate }) {
           className={activePage === 'tasks' ? 'active' : ''}
           onClick={(event) => {
             event.preventDefault();
-            onNavigate('tasks');
+            handleNavigation('tasks');
           }}
         >
           <ClipboardList size={20} />
@@ -40,7 +47,7 @@ function Sidebar({ activePage, onNavigate }) {
           className={activePage === 'subjects' ? 'active' : ''}
           onClick={(event) => {
             event.preventDefault();
-            onNavigate('subjects');
+            handleNavigation('subjects');
           }}
         >
           <BookOpen size={20} />
@@ -52,7 +59,7 @@ function Sidebar({ activePage, onNavigate }) {
           className={activePage === 'settings' ? 'active' : ''}
           onClick={(event) => {
             event.preventDefault();
-            onNavigate('settings');
+            handleNavigation('settings');
           }}
         >
           <Settings size={20} />
