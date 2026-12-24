@@ -17,7 +17,9 @@ import Subjects from './pages/Subjects';
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [activePage, setActivePage] = useState('dashboard');
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('darkMode') === 'true';
+  });
   const [statusFilter, setStatusFilter] = useState('All');
   
   const [assignments, setAssignments] = useState([]);
@@ -31,6 +33,9 @@ function App() {
             console.error('Error fetching assignments:', error);
         });
     }, []);
+    useEffect(() => {
+      localStorage.setItem('darkMode', darkMode);
+    }, [darkMode]);
   const totalTasks = assignments.length;
 
   const pendingTasks = assignments.filter(
