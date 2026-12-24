@@ -72,6 +72,9 @@ function App() {
     (assignment) => assignment.status === "In Progress"
   ).length;
 
+  const recentAssignments = [...assignments]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 5);
   const filteredAssignments = assignments.filter((assignment) => {
   const matchesSearch =
     assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -263,7 +266,13 @@ function App() {
             <option value="Completed">Completed</option>
           </select>
 
-          {filteredAssignments.map((assignment) => (
+          {filteredAssignments
+            .filter((assignment) =>
+              recentAssignments.some(
+                (recent) => recent._id === assignment._id
+              )
+            )
+            .map((assignment) => (
             <TaskCard
               key={assignment._id}
               title={assignment.title}
