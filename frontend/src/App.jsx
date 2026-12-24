@@ -64,6 +64,14 @@ function App() {
     (assignment) => assignment.status === "Completed"
   ).length;
 
+  const completionPercentage = totalTasks === 0
+    ? 0
+    : Math.round((completedTasks / totalTasks) * 100);
+
+  const inProgressTasks = assignments.filter(
+    (assignment) => assignment.status === "In Progress"
+  ).length;
+
   const filteredAssignments = assignments.filter((assignment) => {
   const matchesSearch =
     assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -191,26 +199,48 @@ function App() {
         <section className="summary-cards">
 
           <SummaryCard
-          title="Total Tasks"
-          count={totalTasks}
-          icon={<ListTodo />}
-        />
+            title="Total Tasks"
+            count={totalTasks}
+            icon={<ListTodo />}
+          />
 
-        <SummaryCard
-          title="Pending"
-          count={pendingTasks}
-          icon={<Clock />}
-        />
+          <SummaryCard
+            title="Pending"
+            count={pendingTasks}
+            icon={<Clock />}
+          />
 
-        <SummaryCard
-          title="Completed"
-          count={completedTasks}
-          icon={<CheckCircle />}
-        />
+          <SummaryCard
+            title="In Progress"
+            count={inProgressTasks}
+            icon={<Clock />}
+          />
+
+          <SummaryCard
+            title="Completed"
+            count={completedTasks}
+            icon={<CheckCircle />}
+          />
 
         </section>
 
+        <section className="progress-overview">
+          <div className="progress-header">
+            <h2>Assignment Progress</h2>
+            <span>{completionPercentage}% Completed</span>
+          </div>
 
+          <div className="progress-bar">
+            <div
+              className="progress-fill"
+              style={{ width: `${completionPercentage}%` }}
+            ></div>
+          </div>
+
+          <p>
+            {completedTasks} out of {totalTasks} assignments completed
+          </p>
+        </section>
         
         
         <section className="upcoming-tasks">
