@@ -13,6 +13,7 @@ import AddTaskForm from './components/AddTaskForm';
 import MyTasks from './pages/MyTasks';
 import Settings from './pages/Settings';
 import Subjects from './pages/Subjects';
+import Notifications from './components/Notifications';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -21,7 +22,9 @@ function App() {
     return localStorage.getItem('darkMode') === 'true';
   });
   const [statusFilter, setStatusFilter] = useState('All');
-  
+  const [notificationsEnabled, setNotificationsEnabled] = useState(() => {
+    return localStorage.getItem('notificationsEnabled') !== 'false';
+  });
   const [assignments, setAssignments] = useState([]);
 
   useEffect(() => {
@@ -36,6 +39,11 @@ function App() {
     useEffect(() => {
       localStorage.setItem('darkMode', darkMode);
     }, [darkMode]);
+
+    useEffect(() => {
+      localStorage.setItem('notificationsEnabled', notificationsEnabled);
+    }, [notificationsEnabled]);
+
   const totalTasks = assignments.length;
 
   const pendingTasks = assignments.filter(
@@ -130,6 +138,9 @@ function App() {
           <p>Your University Life, Organized.</p>
         </header>
         <AddTaskForm onAddTask={handleAddTask} />
+        {notificationsEnabled && (
+          <Notifications assignments={assignments} />
+        )}
               
         <section className="summary-cards">
 
@@ -207,6 +218,8 @@ function App() {
           <Settings
             darkMode={darkMode}
             onToggleDarkMode={() => setDarkMode(!darkMode)}
+            notificationsEnabled={notificationsEnabled}
+            onToggleNotifications={() => setNotificationsEnabled(!notificationsEnabled)}
           />
         )}
       </main>

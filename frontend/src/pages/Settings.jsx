@@ -5,7 +5,12 @@ import {
   Info
 } from 'lucide-react';
 
-function Settings({ darkMode, onToggleDarkMode }) {
+function Settings({
+  darkMode,
+  onToggleDarkMode,
+  notificationsEnabled,
+  onToggleNotifications
+}) {
   return (
     <div className="page-content">
       <header className="page-header">
@@ -26,9 +31,20 @@ function Settings({ darkMode, onToggleDarkMode }) {
             </div>
           </div>
 
-          <div className="setting-detail">
-            <span>Application</span>
-            <strong>UniTrack Student Planner</strong>
+          <div className="setting-option">
+            <div>
+              <strong>Assignment reminders</strong>
+              <p>Receive reminders about upcoming and overdue assignments.</p>
+            </div>
+
+            <label className="toggle-switch">
+              <input
+                type="checkbox"
+                checked={notificationsEnabled}
+                onChange={onToggleNotifications}
+              />
+              <span className="toggle-slider"></span>
+            </label>
           </div>
         </section>
 
