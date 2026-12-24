@@ -105,14 +105,14 @@ function MyTasks({ assignments, onDelete, onStatusChange }) {
         ) : (
           filteredAssignments.map((assignment) => (
             <TaskCard
-              key={assignment.id}
+              key={assignment._id}
               title={assignment.title}
               subject={assignment.subject}
               dueDate={assignment.dueDate}
               status={assignment.status}
-              onDelete={() => onDelete(assignment.id)}
+              onDelete={() => onDelete(assignment._id)}
               onStatusChange={(newStatus) =>
-                onStatusChange(assignment.id, newStatus)
+                onStatusChange(assignment._id, newStatus)
               }
             />
           ))
