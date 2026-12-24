@@ -1,4 +1,6 @@
+
 import { Trash2, Pencil, Eye } from 'lucide-react';
+
 function formatDate(date) {
   if (!date) return 'No date';
 
@@ -27,21 +29,22 @@ function TaskCard({
 }) {
   return (
     <div className="task">
-      <div>
+      <div className="task-info">
         <h3>{title}</h3>
         <p>Subject: {subject}</p>
         <p>Due: {formatDate(dueDate)}</p>
-        <span className={`status-badge ${status.toLowerCase().replace(' ', '-')}`}>
-        {status}
-        </span>
-        <select
+
+        <div className="task-status">
+          <select
+            className={`status-dropdown ${status.toLowerCase().replace(' ', '-')}`}
             value={status}
             onChange={(event) => onStatusChange(event.target.value)}
-        >
+          >
             <option value="Pending">Pending</option>
             <option value="In Progress">In Progress</option>
             <option value="Completed">Completed</option>
-        </select>
+          </select>
+        </div>
       </div>
 
       <div className="task-actions">

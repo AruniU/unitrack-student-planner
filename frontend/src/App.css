@@ -179,44 +179,56 @@
   cursor: pointer;
 }
 
+/* Assignment Status Badges */
+
 .status-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 6px 13px;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.2px;
-  margin-right: 10px;
   white-space: nowrap;
 }
 
 .status-badge.pending {
-  background-color: #fff7e6;
+  background: #fff7e6;
   color: #b7791f;
   border: 1px solid #fde2b5;
 }
 
 .status-badge.in-progress {
-  background-color: #eff6ff;
+  background: #eff6ff;
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
 }
 
 .status-badge.completed {
-  background-color: #f0fdf4;
+  background: #f0fdf4;
   color: #15803d;
   border: 1px solid #bbf7d0;
 }
 
-.status-badge.in-progress {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+/* Dark Mode */
+
+.dashboard.dark-mode .status-badge.pending {
+  background: #422f16;
+  color: #fcd34d;
+  border-color: #785523;
 }
 
-.status-badge.completed {
-  background-color: #dcfce7;
-  color: #15803d;
+.dashboard.dark-mode .status-badge.in-progress {
+  background: #1e3a5f;
+  color: #93c5fd;
+  border-color: #315985;
+}
+
+.dashboard.dark-mode .status-badge.completed {
+  background: #14532d;
+  color: #86efac;
+  border-color: #166534;
 }
 
 .task button {
@@ -1215,4 +1227,182 @@
 
 .dashboard.dark-mode .task p {
   color: #cbd5e1;
+}
+
+/* Dashboard Search and Filter */
+
+.upcoming-tasks input,
+.upcoming-tasks select {
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.upcoming-tasks input {
+  width: 65%;
+  margin-right: 12px;
+}
+
+.upcoming-tasks select {
+  width: 32%;
+  min-width: 150px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.upcoming-tasks input:focus,
+.upcoming-tasks select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.upcoming-tasks input::placeholder {
+  color: #94a3b8;
+}
+
+/* Dark Mode */
+
+.dashboard.dark-mode .upcoming-tasks input,
+.dashboard.dark-mode .upcoming-tasks select {
+  background-color: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.dashboard.dark-mode .upcoming-tasks input::placeholder {
+  color: #94a3b8;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .upcoming-tasks input,
+  .upcoming-tasks select {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* Assignment Status Dropdown */
+
+.task select {
+  padding: 4px 10px;
+  height: 32px;
+  font-size: 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Task Status Layout */
+
+.task-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.status-change {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-change label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.status-change select {
+  padding: 5px 10px;
+  height: 32px;
+  font-size: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: white;
+  color: #334155;
+}
+
+.dashboard.dark-mode .status-change label {
+  color: #cbd5e1;
+}
+
+.dashboard.dark-mode .status-change select {
+  background: #334155;
+  color: white;
+  border-color: #475569;
+}
+
+/* Colored Status Dropdown */
+
+.status-dropdown {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 28px 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  outline: none;
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+.status-dropdown.pending {
+  background-color: #fff7e6;
+  color: #b7791f;
+  border-color: #fde2b5;
+}
+
+.status-dropdown.in-progress {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.status-dropdown.completed {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+/* Dark Mode */
+
+.dashboard.dark-mode .status-dropdown.pending {
+  background-color: #422f16;
+  color: #fcd34d;
+  border-color: #785523;
+}
+
+.dashboard.dark-mode .status-dropdown.in-progress {
+  background-color: #1e3a5f;
+  color: #93c5fd;
+  border-color: #315985;
+}
+
+.dashboard.dark-mode .status-dropdown.completed {
+  background-color: #14532d;
+  color: #86efac;
+  border-color: #166534;
+}
+
+.task .status-dropdown {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  padding: 3px 18px 3px 18px !important;
+  font-size: 12px !important;
+  line-height: 18px !important;
+  border-radius: 15px !important;
 }
