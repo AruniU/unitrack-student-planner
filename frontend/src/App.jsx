@@ -9,7 +9,7 @@ import {
 import SummaryCard from './components/SummaryCard';
 import TaskCard from './components/TaskCard';
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from './api';
 import AddTaskForm from './components/AddTaskForm';
 import MyTasks from './pages/MyTasks';
 import Settings from './pages/Settings';
@@ -37,7 +37,7 @@ function App() {
 
   // Load all assignments from the backend.
   function fetchAssignments() {
-    axios.get('http://localhost:5000/api/assignments')
+    api.get('/assignments')
       .then((response) => {
         setAssignments(response.data);
       })
@@ -113,8 +113,8 @@ function App() {
 
   async function handleAddTask(newTask) {
     try {
-        const response = await axios.post(
-            'http://localhost:5000/api/assignments',
+        const response = await api.post(
+            '/assignments',
             {
                 title: newTask.title,
                 subject: newTask.subject,
@@ -145,8 +145,8 @@ function App() {
     }
 
     try {
-      await axios.delete(
-        `http://localhost:5000/api/assignments/${taskId}`
+      await api.delete(
+        `/assignments/${taskId}`
       );
 
       setAssignments((current) =>
@@ -169,8 +169,8 @@ function App() {
 
   async function handleStatusChange(taskId, newStatus) {
     try {
-      const response = await axios.put(
-        `http://localhost:5000/api/assignments/${taskId}`,
+      const response = await api.put(
+        `/assignments/${taskId}`,
         { status: newStatus }
       );
 
@@ -189,8 +189,8 @@ function App() {
   }
   async function handleUpdateTask(taskId, updatedTask) {
   try {
-    const response = await axios.put(
-      `http://localhost:5000/api/assignments/${taskId}`,
+    const response = await api.put(
+      `/assignments/${taskId}`,
       updatedTask
     );
 
