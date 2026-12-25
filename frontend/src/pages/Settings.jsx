@@ -31,20 +31,9 @@ function Settings({
             </div>
           </div>
 
-          <div className="setting-option">
-            <div>
-              <strong>Assignment reminders</strong>
-              <p>Receive reminders about upcoming and overdue assignments.</p>
-            </div>
-
-            <label className="toggle-switch">
-              <input
-                type="checkbox"
-                checked={notificationsEnabled}
-                onChange={onToggleNotifications}
-              />
-              <span className="toggle-slider"></span>
-            </label>
+          <div className="setting-detail">
+            <span>Student profile</span>
+            <strong>Coming soon</strong>
           </div>
         </section>
 
@@ -68,6 +57,7 @@ function Settings({
                 type="checkbox"
                 checked={darkMode}
                 onChange={onToggleDarkMode}
+                aria-label="Dark mode"
               />
               <span className="toggle-slider"></span>
             </label>
@@ -83,9 +73,21 @@ function Settings({
             </div>
           </div>
 
-          <div className="setting-detail">
-            <span>Assignment reminders</span>
-            <strong>Coming soon</strong>
+          <div className="setting-option">
+            <div>
+              <strong>Assignment reminders</strong>
+              <p>Receive reminders about upcoming and overdue assignments.</p>
+            </div>
+
+            <label className="toggle-switch">
+              <input
+                type="checkbox"
+                checked={notificationsEnabled}
+                onChange={onToggleNotifications}
+                aria-label="Assignment reminders"
+              />
+              <span className="toggle-slider"></span>
+            </label>
           </div>
         </section>
 

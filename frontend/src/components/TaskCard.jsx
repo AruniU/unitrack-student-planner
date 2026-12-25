@@ -48,15 +48,30 @@ function TaskCard({
       </div>
 
       <div className="task-actions">
-        <button type="button" onClick={onView}>
+        <button
+          type="button"
+          onClick={onView}
+          aria-label={`View ${title}`}
+          title="View details"
+        >
           <Eye size={18} />
         </button>
 
-        <button type="button" onClick={onEdit}>
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label={`Edit ${title}`}
+          title="Edit"
+        >
           <Pencil size={18} />
         </button>
 
-        <button type="button" onClick={onDelete}>
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label={`Delete ${title}`}
+          title="Delete"
+        >
           <Trash2 size={18} />
         </button>
       </div>

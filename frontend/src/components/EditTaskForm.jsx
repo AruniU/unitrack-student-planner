@@ -1,7 +1,13 @@
-
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 function EditTaskForm({ assignment, onUpdateTask, onCancel }) {
+  const formRef = useRef(null);
+
+  // Scroll the form into view when it opens, so the user can see it.
+  useEffect(() => {
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
   const [title, setTitle] = useState(assignment.title);
   const [subject, setSubject] = useState(assignment.subject);
   const [dueDate, setDueDate] = useState(
@@ -26,7 +32,7 @@ function EditTaskForm({ assignment, onUpdateTask, onCancel }) {
   }
 
   return (
-    <div className="task-form">
+    <div className="task-form" ref={formRef}>
       <h2>Edit Assignment</h2>
 
       <form onSubmit={handleSubmit}>

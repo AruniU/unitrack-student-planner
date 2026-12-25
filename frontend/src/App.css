@@ -1406,3 +1406,51 @@
   line-height: 18px !important;
   border-radius: 15px !important;
 }
+/* Loading and error messages */
+
+.status-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 14px;
+}
+
+.status-message.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.status-message button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.status-message button:hover {
+  background: #991b1b;
+}
+
+.dashboard.dark-mode .status-message {
+  background: #1e3a5f;
+  border-color: #1d4ed8;
+  color: #bfdbfe;
+}
+
+.dashboard.dark-mode .status-message.error {
+  background: #4c1d1d;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}

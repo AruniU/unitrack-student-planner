@@ -1,5 +1,10 @@
 import { Bell, AlertTriangle, Clock } from 'lucide-react';
 
+// Returns "1 day" or "3 days".
+function formatDays(count) {
+  return count === 1 ? '1 day' : `${count} days`;
+}
+
 function Notifications({ assignments }) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -48,10 +53,10 @@ function Notifications({ assignments }) {
 
               <p>
                 {assignment.daysRemaining < 0
-                  ? `${Math.abs(assignment.daysRemaining)} days overdue`
+                  ? `${formatDays(Math.abs(assignment.daysRemaining))} overdue`
                   : assignment.daysRemaining === 0
                   ? 'Due today!'
-                  : `Due in ${assignment.daysRemaining} days`}
+                  : `Due in ${formatDays(assignment.daysRemaining)}`}
               </p>
             </div>
           </div>

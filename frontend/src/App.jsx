@@ -32,20 +32,37 @@ function App() {
   const [assignments, setAssignments] = useState([]);
   const [editingAssignment, setEditingAssignment] = useState(null);
   const [viewingAssignment, setViewingAssignment] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  useEffect(() => {
-    console.log('Editing assignment:', editingAssignment);
-    }, [editingAssignment]);
-
-  useEffect(() => {
+  // Load all assignments from the backend.
+  function fetchAssignments() {
     axios.get('http://localhost:5000/api/assignments')
-        .then((response) => {
-            setAssignments(response.data);
-        })
-        .catch((error) => {
-            console.error('Error fetching assignments:', error);
-        });
-    }, []);
+      .then((response) => {
+        setAssignments(response.data);
+      })
+      .catch((error) => {
+        console.error('Error fetching assignments:', error);
+        setLoadError(
+          'Could not load your assignments. Please check that the server is running.'
+        );
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }
+
+  // Used by the "Try again" button after a failed load.
+  function retryLoadAssignments() {
+    setIsLoading(true);
+    setLoadError('');
+    fetchAssignments();
+  }
+
+  // Load assignments once when the app first opens.
+  useEffect(() => {
+    fetchAssignments();
+  }, []);
     useEffect(() => {
       localStorage.setItem('darkMode', darkMode);
     }, [darkMode]);
@@ -72,19 +89,27 @@ function App() {
     (assignment) => assignment.status === "In Progress"
   ).length;
 
-  const recentAssignments = [...assignments]
+  // Dashboard list: search and filter ALL assignments first,
+  // then show the 5 most recently created matches.
+  const recentAssignments = assignments
+    .filter((assignment) => {
+      const matchesSearch =
+        assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        assignment.subject.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesStatus =
+        statusFilter === 'All' || assignment.status === statusFilter;
+
+      return matchesSearch && matchesStatus;
+    })
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
     .slice(0, 5);
-  const filteredAssignments = assignments.filter((assignment) => {
-  const matchesSearch =
-    assignment.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    assignment.subject.toLowerCase().includes(searchTerm.toLowerCase());
 
-  const matchesStatus =
-    statusFilter === 'All' || assignment.status === statusFilter;
-
-  return matchesSearch && matchesStatus;
-  });
+  // Change page and close the edit form if it is open.
+  function handleNavigate(page) {
+    setActivePage(page);
+    setEditingAssignment(null);
+  }
 
   async function handleAddTask(newTask) {
     try {
@@ -98,7 +123,7 @@ function App() {
             }
         );
 
-        setAssignments([...assignments, response.data]);
+        setAssignments((current) => [...current, response.data]);
 
     } catch (error) {
         console.error('Error adding assignment:', error);
@@ -107,14 +132,34 @@ function App() {
   }
 
   async function handleDeleteTask(taskId) {
+    const assignmentToDelete = assignments.find(
+      (assignment) => assignment._id === taskId
+    );
+
+    const confirmed = window.confirm(
+      `Delete "${assignmentToDelete?.title ?? 'this assignment'}"? This cannot be undone.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
     try {
       await axios.delete(
         `http://localhost:5000/api/assignments/${taskId}`
       );
 
-      setAssignments(
-        assignments.filter((assignment) => assignment._id !== taskId)
+      setAssignments((current) =>
+        current.filter((assignment) => assignment._id !== taskId)
       );
+
+      // Close the edit form or details modal if they show the deleted assignment.
+      if (editingAssignment?._id === taskId) {
+        setEditingAssignment(null);
+      }
+      if (viewingAssignment?._id === taskId) {
+        setViewingAssignment(null);
+      }
 
     } catch (error) {
       console.error('Error deleting assignment:', error);
@@ -129,8 +174,8 @@ function App() {
         { status: newStatus }
       );
 
-      setAssignments(
-        assignments.map((assignment) =>
+      setAssignments((current) =>
+        current.map((assignment) =>
           assignment._id === taskId
             ? response.data
             : assignment
@@ -149,8 +194,8 @@ function App() {
       updatedTask
     );
 
-    setAssignments(
-      assignments.map((assignment) =>
+    setAssignments((current) =>
+      current.map((assignment) =>
         assignment._id === taskId ? response.data : assignment
       )
     );
@@ -167,7 +212,7 @@ function App() {
 
       <Sidebar
         activePage={activePage}
-        onNavigate={setActivePage}
+        onNavigate={handleNavigate}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -185,6 +230,22 @@ function App() {
         >
           <Menu size={26} />
         </button>
+
+        {isLoading && (
+          <div className="status-message" role="status">
+            Loading your assignments...
+          </div>
+        )}
+
+        {loadError && (
+          <div className="status-message error" role="alert">
+            <span>{loadError}</span>
+            <button type="button" onClick={retryLoadAssignments}>
+              Try again
+            </button>
+          </div>
+        )}
+
         {activePage === 'dashboard' && (
           <>
 
@@ -247,7 +308,7 @@ function App() {
         
         
         <section className="upcoming-tasks">
-          <h2>Upcoming Assignments</h2>
+          <h2>Recent Assignments</h2>
 
           <input
             type="text"
@@ -266,13 +327,19 @@ function App() {
             <option value="Completed">Completed</option>
           </select>
 
-          {filteredAssignments
-            .filter((assignment) =>
-              recentAssignments.some(
-                (recent) => recent._id === assignment._id
-              )
-            )
-            .map((assignment) => (
+          {!isLoading && recentAssignments.length === 0 && (
+            <div className="empty-state">
+              <ListTodo size={40} />
+              <h3>No assignments found</h3>
+              <p>
+                {assignments.length === 0
+                  ? 'Add your first assignment using the form above.'
+                  : 'Try changing your search or status filter.'}
+              </p>
+            </div>
+          )}
+
+          {recentAssignments.map((assignment) => (
             <TaskCard
               key={assignment._id}
               title={assignment.title}
@@ -292,6 +359,7 @@ function App() {
         )}
         {editingAssignment && (
           <EditTaskForm
+            key={editingAssignment._id}
             assignment={editingAssignment}
             onUpdateTask={handleUpdateTask}
             onCancel={() => setEditingAssignment(null)}
